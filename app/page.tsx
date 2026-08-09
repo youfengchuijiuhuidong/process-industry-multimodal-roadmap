@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { paperRelations, papers, paperTracks, type Paper } from "../data/papers";
+import { topics } from "../data/topics";
 
 type Stage = {
   id: string;
@@ -172,6 +173,7 @@ export default function Home() {
           <a href="#roadmap">发展路线</a>
           <a href="#information">信息视角</a>
           <a href="#technology">技术树</a>
+          <a href="#topics">专题</a>
           <a href="#papers">论文</a>
         </nav>
         <a className="header-cta" href="#roadmap">开始探索 <span aria-hidden="true">↘</span></a>
@@ -308,6 +310,23 @@ export default function Home() {
               <div>{branch.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
               <button aria-label={`查看${branch.title}分支`} onClick={() => openTrack(branch.track)}>查看分支 <b>↗</b></button>
             </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="section topic-overview" id="topics">
+        <div className="section-heading compact">
+          <div><p className="eyebrow"><span /> GUIDED LINEAGES</p><h2>沿工程问题进入五条脉络</h2></div>
+          <p>技术树说明“有哪些部件”，专题脉络解释这些部件如何共同解决一个问题。每条脉络都包含信息账本、评测盲区、关键论文与当前不能成立的结论。</p>
+        </div>
+        <div className="topic-overview-grid">
+          {topics.map((topic, index) => (
+            <a href={`/topics/${topic.slug}`} key={topic.slug}>
+              <div><span>{String(index + 1).padStart(2, "0")}</span><small>{topic.code}</small></div>
+              <h3>{topic.title}</h3>
+              <p>{topic.coreQuestion}</p>
+              <div className="topic-card-footer"><span>{topic.milestones.length} 个转折</span><b>阅读专题 ↗</b></div>
+            </a>
           ))}
         </div>
       </section>
