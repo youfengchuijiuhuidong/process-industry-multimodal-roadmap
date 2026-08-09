@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { paperRelations, papers, paperTracks, type Paper } from "../data/papers";
 
 type Stage = {
   id: string;
@@ -118,26 +119,47 @@ const lenses = [
 ];
 
 const branches = [
-  { n: "01", title: "数据与感知", desc: "Historian、振动、声学、光谱、视觉与化验", tags: ["时序", "频谱", "视觉"] },
-  { n: "02", title: "表征与对齐", desc: "从统计压缩到事件级跨模态对齐", tags: ["融合", "TSFM", "MLLM"] },
-  { n: "03", title: "工程知识", desc: "让文档、P&ID 与拓扑关系成为可查询上下文", tags: ["P&ID", "KG", "GraphRAG"] },
-  { n: "04", title: "机理与世界模型", desc: "用守恒、热力学、模拟器和数字孪生检查答案", tags: ["Physics", "DT", "Simulator"] },
-  { n: "05", title: "基础模型与 Agent", desc: "把理解、工具调用与工作流编排连接起来", tags: ["ProcessFM", "Copilot", "Agent"] },
-  { n: "06", title: "安全与治理", desc: "校准、拒答、独立验证、人工授权与责任边界", tags: ["HAZOP", "Validation", "HITL"] },
-];
-
-const featuredPapers = [
-  { year: "1993", kind: "历史基准", title: "A Plant-Wide Industrial Process Control Problem", meta: "Downs & Vogel · Computers & Chemical Engineering", role: "建立 Tennessee Eastman 公共试验场" },
-  { year: "2013", kind: "融合综述", title: "Multisensor Data Fusion: A Review of the State-of-the-Art", meta: "Khaleghi et al. · Information Fusion", role: "定义冗余、互补与信息不完美" },
-  { year: "2025", kind: "母文献", title: "Foundation Models for the Process Industry", meta: "Ren et al. · Engineering", role: "提出数据、知识、机理与计算的统一框架" },
-  { year: "2026", kind: "工程结构", title: "GraphRAG for Engineering Diagrams: ChatP&ID", meta: "Alimin & Schweidtmann · AIChE Journal", role: "把 P&ID 图结构带入可追溯问答" },
+  { n: "01", title: "数据与感知", desc: "Historian、振动、声学、光谱、视觉与化验", tags: ["时序", "频谱", "视觉"], track: "统计监测" },
+  { n: "02", title: "表征与对齐", desc: "从统计压缩到事件级跨模态对齐", tags: ["融合", "TSFM", "MLLM"], track: "多源融合" },
+  { n: "03", title: "工程知识", desc: "让文档、P&ID 与拓扑关系成为可查询上下文", tags: ["P&ID", "KG", "GraphRAG"], track: "P&ID 与知识" },
+  { n: "04", title: "机理与世界模型", desc: "用守恒、热力学、模拟器和数字孪生检查答案", tags: ["Physics", "DT", "Simulator"], track: "机理与孪生" },
+  { n: "05", title: "基础模型与 Agent", desc: "把理解、工具调用与工作流编排连接起来", tags: ["ProcessFM", "Copilot", "Agent"], track: "时序基础模型" },
+  { n: "06", title: "安全与治理", desc: "校准、拒答、独立验证、人工授权与责任边界", tags: ["HAZOP", "Validation", "HITL"], track: "Agent 与安全" },
 ];
 
 export default function Home() {
   const [activeStage, setActiveStage] = useState(stages[0].id);
   const [activeLens, setActiveLens] = useState(lenses[0].id);
+  const [query, setQuery] = useState("");
+  const [track, setTrack] = useState<(typeof paperTracks)[number]>("全部");
+  const [relation, setRelation] = useState<(typeof paperRelations)[number]>("全部");
+  const [selectedPaper, setSelectedPaper] = useState<Paper | null>(null);
+  const [compareIds, setCompareIds] = useState<string[]>([]);
   const stage = useMemo(() => stages.find((item) => item.id === activeStage) ?? stages[0], [activeStage]);
   const lens = useMemo(() => lenses.find((item) => item.id === activeLens) ?? lenses[0], [activeLens]);
+  const filteredPapers = useMemo(() => {
+    const term = query.trim().toLowerCase();
+    return papers.filter((paper) => {
+      const haystack = [paper.title, paper.authors, paper.venue, paper.role, paper.track, ...paper.modalities].join(" ").toLowerCase();
+      return (!term || haystack.includes(term)) && (track === "全部" || paper.track === track) && (relation === "全部" || paper.relevance === relation);
+    });
+  }, [query, relation, track]);
+  const comparedPapers = compareIds.map((id) => papers.find((paper) => paper.id === id)).filter(Boolean) as Paper[];
+
+  useEffect(() => {
+    const close = (event: KeyboardEvent) => event.key === "Escape" && setSelectedPaper(null);
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, []);
+
+  const openTrack = (nextTrack: string) => {
+    setTrack(nextTrack as (typeof paperTracks)[number]);
+    document.querySelector("#papers")?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const toggleCompare = (id: string) => {
+    setCompareIds((current) => current.includes(id) ? current.filter((item) => item !== id) : current.length < 3 ? [...current, id] : current);
+  };
 
   return (
     <main>
@@ -284,7 +306,7 @@ export default function Home() {
               <h3>{branch.title}</h3>
               <p>{branch.desc}</p>
               <div>{branch.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-              <button aria-label={`查看${branch.title}分支`}>查看分支 <b>↗</b></button>
+              <button aria-label={`查看${branch.title}分支`} onClick={() => openTrack(branch.track)}>查看分支 <b>↗</b></button>
             </article>
           ))}
         </div>
@@ -292,21 +314,89 @@ export default function Home() {
 
       <section className="section papers" id="papers">
         <div className="section-heading compact">
-          <div><p className="eyebrow"><span /> EVIDENCE LIBRARY</p><h2>从母文献进入具体证据</h2></div>
-          <p>每篇论文不仅回答“做了什么”，还记录它减少了什么不确定性、证据在哪个设置下成立，以及没有解决什么。</p>
+          <div><p className="eyebrow"><span /> EVIDENCE LIBRARY</p><h2>可检索的论文证据库</h2></div>
+          <p>按技术分支与过程相关性缩小范围。点开任一论文，查看它引入了什么信息、证据在哪个设置下成立，以及没有解决什么。</p>
+        </div>
+        <div className="library-tools" aria-label="论文筛选工具">
+          <label className="paper-search">
+            <span>SEARCH</span>
+            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="搜索标题、作者、模态或任务…" type="search" />
+            <b>{filteredPapers.length} / {papers.length}</b>
+          </label>
+          <div className="filter-group">
+            <span>技术分支</span>
+            <div>{paperTracks.map((item) => <button key={item} className={track === item ? "active" : ""} onClick={() => setTrack(item)}>{item}</button>)}</div>
+          </div>
+          <div className="filter-group relation-filter">
+            <span>过程关系</span>
+            <div>{paperRelations.map((item) => <button key={item} className={relation === item ? "active" : ""} onClick={() => setRelation(item)}>{item}</button>)}</div>
+          </div>
         </div>
         <div className="paper-list">
-          {featuredPapers.map((paper) => (
+          {filteredPapers.map((paper) => (
             <article key={paper.title}>
               <div className="paper-year">{paper.year}</div>
-              <div className="paper-main"><span>{paper.kind}</span><h3>{paper.title}</h3><p>{paper.meta}</p></div>
+              <div className="paper-main"><span>{paper.relevance} · {paper.status} · {paper.track}</span><h3>{paper.title}</h3><p>{paper.authors} · {paper.venue} · {paper.modalities.join(" / ")}</p></div>
               <p className="paper-role">{paper.role}</p>
-              <button aria-label={`查看论文：${paper.title}`}>↗</button>
+              <div className="paper-actions">
+                <label title="加入比较"><input type="checkbox" checked={compareIds.includes(paper.id)} onChange={() => toggleCompare(paper.id)} disabled={!compareIds.includes(paper.id) && compareIds.length >= 3} /><span>比较</span></label>
+                <button aria-label={`查看论文：${paper.title}`} onClick={() => setSelectedPaper(paper)}>↗</button>
+              </div>
             </article>
           ))}
+          {filteredPapers.length === 0 && <div className="empty-state"><strong>没有匹配论文</strong><p>试试清除关键词，或换一个技术分支和过程关系。</p><button onClick={() => { setQuery(""); setTrack("全部"); setRelation("全部"); }}>清除筛选</button></div>}
         </div>
-        <div className="paper-footer"><p><strong>46</strong> 篇已核验本地全文 · 同行评审与预印本分开标注 · 直接证据与相邻技术分开呈现</p><button>进入完整论文库 <span>→</span></button></div>
+        <div className="paper-footer"><p><strong>{papers.length}</strong> 篇结构化种子论文 · <strong>46</strong> 篇本地核验全文 · 同行评审与预印本分开标注</p><button onClick={() => { setQuery(""); setTrack("全部"); setRelation("全部"); }}>浏览全部 <span>→</span></button></div>
       </section>
+
+      {comparedPapers.length > 0 && (
+        <aside className="compare-tray" aria-label="论文比较栏">
+          <div><span>COMPARE · {comparedPapers.length}/3</span><p>{comparedPapers.map((paper) => paper.title).join("  ×  ")}</p></div>
+          <button disabled={comparedPapers.length < 2} onClick={() => document.querySelector("#comparison")?.scrollIntoView({ behavior: "smooth" })}>比较所选 <b>→</b></button>
+          <button className="compare-clear" onClick={() => setCompareIds([])} aria-label="清空比较">×</button>
+        </aside>
+      )}
+
+      {comparedPapers.length >= 2 && (
+        <section className="section comparison" id="comparison">
+          <div className="section-heading compact">
+            <div><p className="eyebrow"><span /> SIDE-BY-SIDE</p><h2>不要只比较模型名称</h2></div>
+            <p>比较输入信息、证据类型、验证通道与外推边界，才能判断方法是否真的向过程理解前进。</p>
+          </div>
+          <div className="comparison-table" style={{ "--paper-count": comparedPapers.length } as CSSProperties}>
+            <div className="comparison-label">论文</div>{comparedPapers.map((paper) => <div className="comparison-title" key={paper.id}><small>{paper.year} · {paper.relevance}</small><strong>{paper.title}</strong></div>)}
+            <div className="comparison-label">输入模态</div>{comparedPapers.map((paper) => <div key={`${paper.id}-modalities`}>{paper.modalities.join(" · ")}</div>)}
+            <div className="comparison-label">信息增量</div>{comparedPapers.map((paper) => <div key={`${paper.id}-gain`}>{paper.informationGain}</div>)}
+            <div className="comparison-label">验证通道</div>{comparedPapers.map((paper) => <div key={`${paper.id}-verify`}>{paper.verification}</div>)}
+            <div className="comparison-label">不能外推到</div>{comparedPapers.map((paper) => <div key={`${paper.id}-boundary`}>{paper.boundary}</div>)}
+          </div>
+        </section>
+      )}
+
+      {selectedPaper && (
+        <div className="drawer-layer" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && setSelectedPaper(null)}>
+          <aside className="paper-drawer" role="dialog" aria-modal="true" aria-labelledby="paper-drawer-title">
+            <button className="drawer-close" onClick={() => setSelectedPaper(null)} aria-label="关闭论文详情">×</button>
+            <div className="drawer-kicker"><span>{selectedPaper.year}</span>{selectedPaper.relevance} · {selectedPaper.status}</div>
+            <h2 id="paper-drawer-title">{selectedPaper.title}</h2>
+            <p className="drawer-meta">{selectedPaper.authors} · {selectedPaper.venue}</p>
+            <div className="drawer-tags">{selectedPaper.modalities.map((item) => <span key={item}>{item}</span>)}</div>
+            <section className="two-minute">
+              <span>2 分钟读懂</span>
+              <ol><li><b>问题</b>{selectedPaper.problem}</li><li><b>方法</b>{selectedPaper.method}</li><li><b>证据</b>{selectedPaper.evidence}</li><li><b>边界</b>{selectedPaper.boundary}</li></ol>
+            </section>
+            <section className="information-card">
+              <p>INFORMATION ROLE</p>
+              <h3>它为已有信息增加了什么？</h3>
+              <dl><div><dt>新增信息</dt><dd>{selectedPaper.informationGain}</dd></div><div><dt>验证通道</dt><dd>{selectedPaper.verification}</dd></div><div><dt>路线位置</dt><dd>{selectedPaper.track}</dd></div></dl>
+            </section>
+            <div className="drawer-actions">
+              <button onClick={() => toggleCompare(selectedPaper.id)}>{compareIds.includes(selectedPaper.id) ? "移出比较" : "加入比较"}</button>
+              {selectedPaper.url && <a href={selectedPaper.url} target="_blank" rel="noreferrer">查看原始来源 <span>↗</span></a>}
+            </div>
+          </aside>
+        </div>
+      )}
 
       <section className="closing">
         <p className="eyebrow light"><span /> THE NEXT QUESTION</p>
