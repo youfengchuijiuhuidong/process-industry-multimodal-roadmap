@@ -174,6 +174,7 @@ export default function Home() {
           <a href="#information">信息视角</a>
           <a href="#technology">技术树</a>
           <a href="#topics">专题</a>
+          <a href="/applications">应用</a>
           <a href="#papers">论文</a>
         </nav>
         <a className="header-cta" href="#roadmap">开始探索 <span aria-hidden="true">↘</span></a>
@@ -329,6 +330,11 @@ export default function Home() {
             </a>
           ))}
         </div>
+      </section>
+
+      <section className="application-entry">
+        <div><p className="eyebrow light"><span /> ENGINEERING EVIDENCE MAP</p><h2>模型走到哪一步，<br />不能只看<span> benchmark。</span></h2></div>
+        <div className="application-entry-copy"><p>按研发、设计、运行、运维、安全、优化与监督控制七个环节，分别查看数据来源、任务证据、研究成熟度、工业成熟度和推荐边界。</p><div><span>07 工程环节</span><span>06 评测对象</span><span>03 推荐边界</span></div><a href="/applications">进入应用与评测图谱 <b>→</b></a></div>
       </section>
 
       <section className="section papers" id="papers">
