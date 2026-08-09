@@ -22,11 +22,11 @@ export const topics: Topic[] = [
     coreQuestion: "通用时序基础模型的零样本预测，距离连续过程的故障根因解释还有多远？",
     judgment: "预测未来数值主要利用统计规律；理解过程还需要知道信号来自什么设备、受什么操作影响、沿什么物理路径传播。",
     milestones: [
-      { label: "1993—2005", title: "共享过程与统计压缩", body: "Tennessee Eastman 提供共同试验场，PCA/PLS 把高维变量变成可监测潜变量。", paperIds: ["tep-1993", "multiway-pls-1995", "fdd-review-2003"] },
-      { label: "2006—2016", title: "融合不完美观测", body: "研究开始正面处理多速率、漂移、缺失和冲突，而不是假设每个传感器同样可靠。", paperIds: ["fusion-review-2013"] },
-      { label: "2017—2022", title: "从特征工程到表示学习", body: "深度网络能捕捉非线性联合模式，但封闭故障集与同分布评测限制了外推。", paperIds: ["dbn-fdd-2017"] },
-      { label: "2023—2024", title: "时序进入预训练时代", body: "TimesFM、Chronos、MOMENT 与 Time-LLM 证明跨数据集迁移可行，但尚未自动获得工艺语义。", paperIds: ["timesfm-2024", "chronos-2024", "moment-2024", "time-llm-2024"] },
-      { label: "2025—", title: "用结构与机理完成 Grounding", body: "过程基础模型需要把 Historian、事件、P&ID、机理和模拟器对齐到同一工程对象。", paperIds: ["processfm-2025", "chatpid-2026"] },
+      { label: "1993—2005", title: "共享过程与统计压缩", body: "Tennessee Eastman 提供共同试验场，PCA/PLS 把高维变量变成可监测潜变量。", paperIds: ["tep-1993", "multiway-pls-1995", "fdd-review-2003", "qin-monitoring-2012"] },
+      { label: "2006—2016", title: "融合不完美观测", body: "研究开始正面处理多速率、漂移、缺失和冲突，而不是假设每个传感器同样可靠。", paperIds: ["fusion-review-2013", "multirate-fusion-2019"] },
+      { label: "2017—2022", title: "从特征工程到表示学习", body: "深度网络能捕捉非线性联合模式，但封闭故障集与同分布评测限制了外推。", paperIds: ["dbn-fdd-2017", "open-benchmarks-2022"] },
+      { label: "2023—2024", title: "时序进入预训练时代", body: "TimesFM、Chronos、MOMENT 与 Time-LLM 证明跨数据集迁移可行，但尚未自动获得工艺语义。", paperIds: ["timesfm-2024", "chronos-2024", "moment-2024", "time-llm-2024", "chatts-2024"] },
+      { label: "2025—", title: "用结构与机理完成 Grounding", body: "过程基础模型需要把 Historian、事件、P&ID、机理和模拟器对齐到同一工程对象。", paperIds: ["processfm-2025", "reactor-fm-2025", "chatpid-2026"] },
     ],
     system: [
       { name: "现场观测", owner: "DCS / Historian", role: "提供连续状态、报警和操作轨迹" },
@@ -60,7 +60,7 @@ export const topics: Topic[] = [
     milestones: [
       { label: "输入", title: "扫描图与智能 P&ID", body: "遗留扫描图只有像素；矢量或 DEXPI 文件还可能携带对象与属性。两者不能混为同一难度。", paperIds: ["pid-digitization-2020"] },
       { label: "视觉解析", title: "识别符号、文字与管线", body: "检测正确率只是第一步，漏掉一条管线可能改变整个流程路径。", paperIds: ["pid-digitization-2020"] },
-      { label: "图重建", title: "恢复设备和连接关系", body: "将图元组合成设备—管线—仪表图，并用图编辑距离和连接正确率评估。", paperIds: ["pid-digitization-2020", "talking-pids-2025"] },
+      { label: "图重建", title: "恢复设备和连接关系", body: "将图元组合成设备—管线—仪表图，并用图编辑距离和连接正确率评估。", paperIds: ["pid-digitization-2020", "talking-pids-2025", "pid-process-graphs-2026"] },
       { label: "语义化", title: "对齐 DEXPI 与工程术语", body: "对象类型、属性与关系成为可查询知识，而不是 OCR 后的无结构文本。", paperIds: ["talking-pids-2025"] },
       { label: "GraphRAG", title: "通过图遍历回答拓扑问题", body: "检索路径与节点属性可以回指来源，降低纯向量检索的关系幻觉。", paperIds: ["chatpid-2026"] },
       { label: "安全接口", title: "用拓扑约束检查 Agent 输出", body: "生成建议只能是候选，必须确认设备存在、路径连通且动作不违反工程约束。", paperIds: ["safe-control-2026"] },
@@ -95,12 +95,12 @@ export const topics: Topic[] = [
     coreQuestion: "模型生成完整的 HAZOP 表格，是否意味着它覆盖了真实危险？",
     judgment: "文本完整度不等于危险覆盖率；安全分析需要过程拓扑、偏差因果、保护层和跨专业专家共同验证。",
     milestones: [
-      { label: "检测", title: "判断过程是否偏离正常", body: "统计监测回答‘有异常’，但未必知道异常来自故障、工况切换还是传感器问题。", paperIds: ["tep-1993", "fdd-review-2003"] },
+      { label: "检测", title: "判断过程是否偏离正常", body: "统计监测回答‘有异常’，但未必知道异常来自故障、工况切换还是传感器问题。", paperIds: ["tep-1993", "fdd-review-2003", "qin-monitoring-2012"] },
       { label: "分类", title: "把异常映射到已知故障", body: "深度表征提高封闭集合分类能力，但未知故障与跨装置迁移仍困难。", paperIds: ["dbn-fdd-2017"] },
       { label: "根因", title: "恢复传播链与工程因果", body: "需要结合时间顺序、控制结构、P&ID 和机理，而不能只看特征重要性。", paperIds: ["chatpid-2026"] },
-      { label: "检索", title: "连接历史事故与 HAZOP 知识", body: "检索提供可追溯先例，但相似文本不保证相同工艺和保护层。", paperIds: ["chatpid-2026"] },
-      { label: "生成", title: "形成 HAZOP 候选草案", body: "模型可以扩展关键词和偏差组合，却可能遗漏低频、高后果场景。", paperIds: ["hazop-agent-2026"] },
-      { label: "签署", title: "专家审查与独立安全授权", body: "Copilot 的合理位置是准备与检查，不是替代 HAZOP 主席和多专业团队。", paperIds: ["hazop-agent-2026", "safe-control-2026"] },
+      { label: "检索", title: "连接历史事故与 HAZOP 知识", body: "检索提供可追溯先例，但相似文本不保证相同工艺和保护层。", paperIds: ["hazopexpert-1996", "exphazop-2009", "goal-hazop-2010", "chatpid-2026"] },
+      { label: "生成", title: "形成 HAZOP 候选草案", body: "模型可以扩展关键词和偏差组合，却可能遗漏低频、高后果场景。", paperIds: ["hazop-rag-2026", "hazop-agent-2026"] },
+      { label: "签署", title: "专家审查与独立安全授权", body: "Copilot 的合理位置是准备与检查，不是替代 HAZOP 主席和多专业团队。", paperIds: ["hazop-agent-2026", "safe-control-2026", "hazop-rag-2026"] },
     ],
     system: [
       { name: "异常通道", owner: "监测模型", role: "发现偏离并给出时间窗口" },
@@ -134,7 +134,7 @@ export const topics: Topic[] = [
     milestones: [
       { label: "需求", title: "把自然语言转成工程规格", body: "Agent 先识别产品、原料、边界和目标，同时显式暴露缺失条件。", paperIds: ["text-simulation-2026"] },
       { label: "结构", title: "生成候选流程与单元连接", body: "候选结构应回指设计依据，并通过设备与连接规则检查。", paperIds: ["text-simulation-2026"] },
-      { label: "配置", title: "选择物性、模型和参数", body: "这里的错误可能仍让模拟器收敛，因此必须独立记录来源与适用范围。", paperIds: ["text-simulation-2026"] },
+      { label: "配置", title: "选择物性、模型和参数", body: "这里的错误可能仍让模拟器收敛，因此必须独立记录来源与适用范围。", paperIds: ["reactor-fm-2025", "text-simulation-2026"] },
       { label: "执行", title: "调用模拟器并处理收敛", body: "Agent 编排迭代，模拟器提供确定性计算状态和错误反馈。", paperIds: ["text-simulation-2026"] },
       { label: "比较", title: "执行优化与反事实方案", body: "数字孪生或流程模拟提供候选行动的后果证据，但仍受模型失配限制。", paperIds: ["dt-agent-2025"] },
       { label: "批准", title: "工程师审查并授权", body: "在线控制前还需要独立安全层；‘自主’必须注明只发生在离线或监督环境。", paperIds: ["safe-control-2026"] },
@@ -172,7 +172,7 @@ export const topics: Topic[] = [
       { label: "可观测性", title: "单一传感器看到了什么", body: "先明确目标状态能否由当前观测辨识，而不是直接堆叠更多输入。", paperIds: ["tep-1993"] },
       { label: "压缩", title: "多变量中保留主要变化", body: "PCA/PLS 消除冗余并提高监测稳定性，但可能损失弱故障信息。", paperIds: ["multiway-pls-1995"] },
       { label: "冗余", title: "多传感提高可靠性", body: "重复观测可在单点失效时保持判断，却也可能共享同一失效原因。", paperIds: ["fusion-review-2013"] },
-      { label: "互补", title: "扩展状态覆盖", body: "振动、图像、化验与时序各自观察不同物理侧面，价值应通过组合消融证明。", paperIds: ["fusion-review-2013"] },
+      { label: "互补", title: "扩展状态覆盖", body: "振动、图像、化验与时序各自观察不同物理侧面，价值应通过组合消融证明。", paperIds: ["fusion-review-2013", "multirate-fusion-2019"] },
       { label: "先验", title: "结构知识收缩解释空间", body: "P&ID、机理和历史知识不是当前观测，但能排除不可能路径。", paperIds: ["processfm-2025", "chatpid-2026"] },
       { label: "验证", title: "独立通道降低行动风险", body: "模拟器、规则和人工复核检查生成结果，不能与同一模型的自我反思等同。", paperIds: ["dt-agent-2025", "safe-control-2026"] },
     ],
@@ -203,4 +203,3 @@ export const topics: Topic[] = [
 export function getTopic(slug: string) {
   return topics.find((topic) => topic.slug === slug);
 }
-
