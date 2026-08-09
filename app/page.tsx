@@ -411,6 +411,7 @@ export default function Home() {
             </section>
             <div className="drawer-actions">
               <button onClick={() => toggleCompare(selectedPaper.id)}>{compareIds.includes(selectedPaper.id) ? "移出比较" : "加入比较"}</button>
+              <a href={`/papers/${selectedPaper.id}`}>完整论文页 <span>→</span></a>
               {selectedPaper.url && <a href={selectedPaper.url} target="_blank" rel="noreferrer">查看原始来源 <span>↗</span></a>}
             </div>
           </aside>
