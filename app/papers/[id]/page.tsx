@@ -21,7 +21,7 @@ export default async function PaperPage({ params }: { params: Promise<{ id: stri
   const paper = papers.find((item) => item.id === id);
 
   if (!paper) {
-    return <main className="topic-missing"><p>论文不存在</p><a href={sitePath("/#papers")}>返回论文库</a></main>;
+    return <main className="topic-missing" id="main-content"><p>论文不存在</p><a href={sitePath("/#papers")}>返回论文库</a></main>;
   }
 
   const relatedTopics = topics.filter((topic) => topic.milestones.some((milestone) => milestone.paperIds.includes(paper.id)));
@@ -30,7 +30,7 @@ export default async function PaperPage({ params }: { params: Promise<{ id: stri
   const next = papers[(papers.indexOf(paper) + 1) % papers.length];
 
   return (
-    <main className="paper-page">
+    <main className="paper-page" id="main-content">
       <header className="topic-header paper-header">
         <a className="brand" href={sitePath("/")}><span className="brand-mark">PM</span><span>过程多模态图谱</span></a>
         <nav aria-label="论文详情导航"><a href={sitePath("/#roadmap")}>发展路线</a><a href={sitePath("/#topics")}>专题脉络</a><a href={sitePath("/#papers")}>论文库</a></nav>

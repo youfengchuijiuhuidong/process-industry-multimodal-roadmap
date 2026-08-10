@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 const publicUrl = "https://youfengchuijiuhuidong.github.io/process-industry-multimodal-roadmap/";
@@ -15,10 +15,15 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", images: ["og.png"] },
 };
 
+export const viewport: Viewport = {
+  colorScheme: "light",
+  themeColor: "#f1eee5",
+};
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="zh-CN">
-      <body>{children}</body>
+      <body><a className="skip-link" href="#main-content">跳到主要内容</a>{children}</body>
     </html>
   );
 }

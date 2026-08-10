@@ -22,7 +22,7 @@ const informationLevels = [
 
 export default function ApplicationsPage() {
   return (
-    <main className="applications-page">
+    <main className="applications-page" id="main-content">
       <header className="topic-header application-header">
         <a className="brand" href={sitePath("/")}><span className="brand-mark">PM</span><span>过程多模态图谱</span></a>
         <nav aria-label="应用图谱导航"><a href={sitePath("/#roadmap")}>发展路线</a><a href={sitePath("/#topics")}>专题脉络</a><a href="#benchmarks">评测地图</a><a href={sitePath("/#papers")}>论文库</a></nav>

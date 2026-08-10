@@ -164,7 +164,7 @@ export default function Home() {
   };
 
   return (
-    <main>
+    <main id="main-content">
       <header className="site-header">
         <a className="brand" href="#top" aria-label="返回首页顶部">
           <span className="brand-mark">PM</span>
@@ -347,7 +347,7 @@ export default function Home() {
         <div className="library-tools" aria-label="论文筛选工具">
           <label className="paper-search">
             <span>SEARCH</span>
-            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="搜索标题、作者、模态或任务…" type="search" />
+            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="搜索标题、作者、模态或任务…" type="search" name="paper-search" autoComplete="off" />
             <b>{filteredPapers.length} / {papers.length}</b>
           </label>
           <div className="filter-group">

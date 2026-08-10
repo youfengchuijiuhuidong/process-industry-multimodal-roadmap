@@ -21,7 +21,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
   const topic = getTopic(slug);
 
   if (!topic) {
-    return <main className="topic-missing"><p>专题不存在</p><a href={sitePath("/")}>返回首页</a></main>;
+    return <main className="topic-missing" id="main-content"><p>专题不存在</p><a href={sitePath("/")}>返回首页</a></main>;
   }
 
   const topicPaperIds = Array.from(new Set(topic.milestones.flatMap((milestone) => milestone.paperIds)));
@@ -31,7 +31,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
   const next = topics[(currentIndex + 1) % topics.length];
 
   return (
-    <main className="topic-page">
+    <main className="topic-page" id="main-content">
       <header className="topic-header">
         <a className="brand" href={sitePath("/")}><span className="brand-mark">PM</span><span>过程多模态图谱</span></a>
         <nav aria-label="专题导航"><a href={sitePath("/#roadmap")}>发展路线</a><a href={sitePath("/#topics")}>专题脉络</a><a href={sitePath("/#papers")}>论文库</a></nav>
