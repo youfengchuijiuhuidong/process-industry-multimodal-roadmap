@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { applicationStages, benchmarkGroups, evaluationRequirements } from "../../data/applications";
 import { papers } from "../../data/papers";
+import { sitePath } from "../../lib/site-path";
 
 export const metadata: Metadata = {
   title: "应用与评测图谱｜过程多模态图谱",
@@ -23,9 +24,9 @@ export default function ApplicationsPage() {
   return (
     <main className="applications-page">
       <header className="topic-header application-header">
-        <a className="brand" href="/"><span className="brand-mark">PM</span><span>过程多模态图谱</span></a>
-        <nav aria-label="应用图谱导航"><a href="/#roadmap">发展路线</a><a href="/#topics">专题脉络</a><a href="#benchmarks">评测地图</a><a href="/#papers">论文库</a></nav>
-        <a className="header-cta" href="/">返回总览 <span>↗</span></a>
+        <a className="brand" href={sitePath("/")}><span className="brand-mark">PM</span><span>过程多模态图谱</span></a>
+        <nav aria-label="应用图谱导航"><a href={sitePath("/#roadmap")}>发展路线</a><a href={sitePath("/#topics")}>专题脉络</a><a href="#benchmarks">评测地图</a><a href={sitePath("/#papers")}>论文库</a></nav>
+        <a className="header-cta" href={sitePath("/")}>返回总览 <span>↗</span></a>
       </header>
 
       <section className="application-hero">
@@ -52,7 +53,7 @@ export default function ApplicationsPage() {
                 <dl><div><dt>输入信息</dt><dd>{stage.inputs.map((item) => <span key={item}>{item}</span>)}</dd></div><div><dt>工程任务</dt><dd>{stage.tasks.map((item) => <span key={item}>{item}</span>)}</dd></div><div><dt>代表方向</dt><dd>{stage.methods.map((item) => <span key={item}>{item}</span>)}</dd></div></dl>
                 <div className="maturity-card"><p>MATURITY SPLIT</p><div><span>研究成熟度</span><b>{stage.researchMaturity} / 5</b><i><em style={{ width: `${stage.researchMaturity * 20}%` }} /></i></div><div><span>工业成熟度</span><b>{stage.industryMaturity} / 5</b><i><em style={{ width: `${stage.industryMaturity * 20}%` }} /></i></div></div>
                 <div className="lifecycle-boundary"><span>推荐边界</span><p>{stage.boundary}</p></div>
-                <div className="lifecycle-papers">{stage.paperIds.map((id) => { const paper = papers.find((item) => item.id === id); return paper ? <a href={`/papers/${paper.id}`} key={paper.id}><span>{paper.year}</span>{paper.title}<b>↗</b></a> : null; })}</div>
+                <div className="lifecycle-papers">{stage.paperIds.map((id) => { const paper = papers.find((item) => item.id === id); return paper ? <a href={sitePath(`/papers/${paper.id}/`)} key={paper.id}><span>{paper.year}</span>{paper.title}<b>↗</b></a> : null; })}</div>
               </div>
             </article>
           ))}
@@ -62,7 +63,7 @@ export default function ApplicationsPage() {
       <section className="application-section benchmark-section" id="benchmarks">
         <div className="application-heading light-heading"><p>02 · DATASET &amp; BENCHMARK MAP</p><h2>结论在哪里成立？</h2><span>数据集决定技术结论能否外推。真实、仿真、行业范围和标签来源必须显式呈现。</span></div>
         <div className="benchmark-grid">
-          {benchmarkGroups.map((item, index) => <article key={item.name}><div className="benchmark-number">{String(index + 1).padStart(2, "0")}</div><span>{item.type} · {item.reality}</span><h3>{item.name}</h3><p className="benchmark-role">{item.role}</p><dl><div><dt>模态</dt><dd>{item.modalities}</dd></div><div><dt>任务</dt><dd>{item.tasks}</dd></div><div className="benchmark-limit"><dt>不能证明</dt><dd>{item.limitation}</dd></div></dl><div className="benchmark-papers">{item.paperIds.map((id) => { const paper = papers.find((entry) => entry.id === id); return paper ? <a href={`/papers/${id}`} key={id}>{paper.year} · {paper.title} ↗</a> : null; })}</div></article>)}
+          {benchmarkGroups.map((item, index) => <article key={item.name}><div className="benchmark-number">{String(index + 1).padStart(2, "0")}</div><span>{item.type} · {item.reality}</span><h3>{item.name}</h3><p className="benchmark-role">{item.role}</p><dl><div><dt>模态</dt><dd>{item.modalities}</dd></div><div><dt>任务</dt><dd>{item.tasks}</dd></div><div className="benchmark-limit"><dt>不能证明</dt><dd>{item.limitation}</dd></div></dl><div className="benchmark-papers">{item.paperIds.map((id) => { const paper = papers.find((entry) => entry.id === id); return paper ? <a href={sitePath(`/papers/${id}/`)} key={id}>{paper.year} · {paper.title} ↗</a> : null; })}</div></article>)}
         </div>
       </section>
 
@@ -80,7 +81,7 @@ export default function ApplicationsPage() {
         </div>
       </section>
 
-      <section className="application-closing"><p>工程问题不是“模型能不能给出答案”，</p><h2>而是答案由什么证据支持，<br />在哪一层被验证，<br />由谁承担行动责任。</h2><a href="/#topics">进入五条专题脉络 <span>→</span></a></section>
+      <section className="application-closing"><p>工程问题不是“模型能不能给出答案”，</p><h2>而是答案由什么证据支持，<br />在哪一层被验证，<br />由谁承担行动责任。</h2><a href={sitePath("/#topics")}>进入五条专题脉络 <span>→</span></a></section>
     </main>
   );
 }

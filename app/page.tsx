@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { paperRelations, papers, paperTracks, type Paper } from "../data/papers";
 import { topics } from "../data/topics";
+import { sitePath } from "../lib/site-path";
 
 type Stage = {
   id: string;
@@ -174,8 +175,9 @@ export default function Home() {
           <a href="#information">信息视角</a>
           <a href="#technology">技术树</a>
           <a href="#topics">专题</a>
-          <a href="/applications">应用</a>
+          <a href={sitePath("/applications/")}>应用</a>
           <a href="#papers">论文</a>
+          <a href={sitePath("/legacy/")}>旧版技术树</a>
         </nav>
         <a className="header-cta" href="#roadmap">开始探索 <span aria-hidden="true">↘</span></a>
       </header>
@@ -322,7 +324,7 @@ export default function Home() {
         </div>
         <div className="topic-overview-grid">
           {topics.map((topic, index) => (
-            <a href={`/topics/${topic.slug}`} key={topic.slug}>
+            <a href={sitePath(`/topics/${topic.slug}/`)} key={topic.slug}>
               <div><span>{String(index + 1).padStart(2, "0")}</span><small>{topic.code}</small></div>
               <h3>{topic.title}</h3>
               <p>{topic.coreQuestion}</p>
@@ -334,7 +336,7 @@ export default function Home() {
 
       <section className="application-entry">
         <div><p className="eyebrow light"><span /> ENGINEERING EVIDENCE MAP</p><h2>模型走到哪一步，<br />不能只看<span> benchmark。</span></h2></div>
-        <div className="application-entry-copy"><p>按研发、设计、运行、运维、安全、优化与监督控制七个环节，分别查看数据来源、任务证据、研究成熟度、工业成熟度和推荐边界。</p><div><span>07 工程环节</span><span>06 评测对象</span><span>03 推荐边界</span></div><a href="/applications">进入应用与评测图谱 <b>→</b></a></div>
+        <div className="application-entry-copy"><p>按研发、设计、运行、运维、安全、优化与监督控制七个环节，分别查看数据来源、任务证据、研究成熟度、工业成熟度和推荐边界。</p><div><span>07 工程环节</span><span>06 评测对象</span><span>03 推荐边界</span></div><a href={sitePath("/applications/")}>进入应用与评测图谱 <b>→</b></a></div>
       </section>
 
       <section className="section papers" id="papers">
@@ -417,7 +419,7 @@ export default function Home() {
             </section>
             <div className="drawer-actions">
               <button onClick={() => toggleCompare(selectedPaper.id)}>{compareIds.includes(selectedPaper.id) ? "移出比较" : "加入比较"}</button>
-              <a href={`/papers/${selectedPaper.id}`}>完整论文页 <span>→</span></a>
+              <a href={sitePath(`/papers/${selectedPaper.id}/`)}>完整论文页 <span>→</span></a>
               {selectedPaper.url && <a href={selectedPaper.url} target="_blank" rel="noreferrer">查看原始来源 <span>↗</span></a>}
             </div>
           </aside>

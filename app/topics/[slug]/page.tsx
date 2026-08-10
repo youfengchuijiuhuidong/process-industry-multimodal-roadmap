@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { papers } from "../../../data/papers";
 import { getTopic, topics } from "../../../data/topics";
+import { sitePath } from "../../../lib/site-path";
 
 export function generateStaticParams() {
   return topics.map((topic) => ({ slug: topic.slug }));
@@ -20,7 +21,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
   const topic = getTopic(slug);
 
   if (!topic) {
-    return <main className="topic-missing"><p>专题不存在</p><a href="/">返回首页</a></main>;
+    return <main className="topic-missing"><p>专题不存在</p><a href={sitePath("/")}>返回首页</a></main>;
   }
 
   const topicPaperIds = Array.from(new Set(topic.milestones.flatMap((milestone) => milestone.paperIds)));
@@ -32,9 +33,9 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
   return (
     <main className="topic-page">
       <header className="topic-header">
-        <a className="brand" href="/"><span className="brand-mark">PM</span><span>过程多模态图谱</span></a>
-        <nav aria-label="专题导航"><a href="/#roadmap">发展路线</a><a href="/#topics">专题脉络</a><a href="/#papers">论文库</a></nav>
-        <a className="header-cta" href="/">返回总览 <span>↗</span></a>
+        <a className="brand" href={sitePath("/")}><span className="brand-mark">PM</span><span>过程多模态图谱</span></a>
+        <nav aria-label="专题导航"><a href={sitePath("/#roadmap")}>发展路线</a><a href={sitePath("/#topics")}>专题脉络</a><a href={sitePath("/#papers")}>论文库</a></nav>
+        <a className="header-cta" href={sitePath("/")}>返回总览 <span>↗</span></a>
       </header>
 
       <section className="topic-hero">
@@ -90,7 +91,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
       <section className="topic-section key-papers" id="key-papers">
         <div className="topic-section-heading"><p>05 · KEY EVIDENCE</p><h2>沿脉络阅读关键论文</h2><span>同行评审、预印本以及对过程工业的直接性分开标注。</span></div>
         <div className="topic-paper-grid">
-          {topicPapers.map((paper) => paper && <article key={paper.id}><div><span>{paper.year}</span><small>{paper.relevance} · {paper.status}</small></div><h3>{paper.title}</h3><p>{paper.role}</p><div className="topic-paper-footer"><span>{paper.track}</span>{paper.url ? <a href={paper.url} target="_blank" rel="noreferrer">原始来源 ↗</a> : <a href="/#papers">论文库 ↗</a>}</div></article>)}
+          {topicPapers.map((paper) => paper && <article key={paper.id}><div><span>{paper.year}</span><small>{paper.relevance} · {paper.status}</small></div><h3>{paper.title}</h3><p>{paper.role}</p><div className="topic-paper-footer"><span>{paper.track}</span>{paper.url ? <a href={paper.url} target="_blank" rel="noreferrer">原始来源 ↗</a> : <a href={sitePath("/#papers")}>论文库 ↗</a>}</div></article>)}
         </div>
       </section>
 
@@ -100,9 +101,9 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
       </section>
 
       <nav className="topic-pager" aria-label="切换专题">
-        <a href={`/topics/${previous.slug}`}><span>← 上一专题</span><strong>{previous.title}</strong></a>
-        <a href="/#topics"><span>五条专题脉络</span><strong>返回专题总览</strong></a>
-        <a href={`/topics/${next.slug}`}><span>下一专题 →</span><strong>{next.title}</strong></a>
+        <a href={sitePath(`/topics/${previous.slug}/`)}><span>← 上一专题</span><strong>{previous.title}</strong></a>
+        <a href={sitePath("/#topics")}><span>五条专题脉络</span><strong>返回专题总览</strong></a>
+        <a href={sitePath(`/topics/${next.slug}/`)}><span>下一专题 →</span><strong>{next.title}</strong></a>
       </nav>
     </main>
   );

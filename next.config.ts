@@ -1,7 +1,11 @@
 import type { NextConfig } from "next";
 
+const isGitHubPages = process.env.GITHUB_PAGES === "true";
+
 const nextConfig: NextConfig = {
-  /* config options here */
+  output: isGitHubPages ? "export" : undefined,
+  trailingSlash: false,
+  images: isGitHubPages ? { unoptimized: true } : undefined,
 };
 
 export default nextConfig;

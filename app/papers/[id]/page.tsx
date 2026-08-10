@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { papers } from "../../../data/papers";
 import { topics } from "../../../data/topics";
+import { sitePath } from "../../../lib/site-path";
 
 export function generateStaticParams() {
   return papers.map((paper) => ({ id: paper.id }));
@@ -20,7 +21,7 @@ export default async function PaperPage({ params }: { params: Promise<{ id: stri
   const paper = papers.find((item) => item.id === id);
 
   if (!paper) {
-    return <main className="topic-missing"><p>论文不存在</p><a href="/#papers">返回论文库</a></main>;
+    return <main className="topic-missing"><p>论文不存在</p><a href={sitePath("/#papers")}>返回论文库</a></main>;
   }
 
   const relatedTopics = topics.filter((topic) => topic.milestones.some((milestone) => milestone.paperIds.includes(paper.id)));
@@ -31,9 +32,9 @@ export default async function PaperPage({ params }: { params: Promise<{ id: stri
   return (
     <main className="paper-page">
       <header className="topic-header paper-header">
-        <a className="brand" href="/"><span className="brand-mark">PM</span><span>过程多模态图谱</span></a>
-        <nav aria-label="论文详情导航"><a href="/#roadmap">发展路线</a><a href="/#topics">专题脉络</a><a href="/#papers">论文库</a></nav>
-        <a className="header-cta" href="/#papers">返回论文库 <span>↗</span></a>
+        <a className="brand" href={sitePath("/")}><span className="brand-mark">PM</span><span>过程多模态图谱</span></a>
+        <nav aria-label="论文详情导航"><a href={sitePath("/#roadmap")}>发展路线</a><a href={sitePath("/#topics")}>专题脉络</a><a href={sitePath("/#papers")}>论文库</a></nav>
+        <a className="header-cta" href={sitePath("/#papers")}>返回论文库 <span>↗</span></a>
       </header>
 
       <section className="paper-detail-hero">
@@ -87,12 +88,12 @@ export default async function PaperPage({ params }: { params: Promise<{ id: stri
 
       <section className="paper-detail-section paper-lineages" id="lineages">
         <div className="paper-detail-heading"><p>04 · KNOWLEDGE CONNECTIONS</p><h2>把单篇论文放回发展脉络</h2><span>同一篇工作可能在不同专题中承担不同角色。</span></div>
-        {relatedTopics.length > 0 ? <div className="paper-topic-links">{relatedTopics.map((topic) => <a href={`/topics/${topic.slug}`} key={topic.slug}><small>{topic.code}</small><h3>{topic.title}</h3><p>{topic.coreQuestion}</p><span>进入专题 ↗</span></a>)}</div> : <p className="no-lineage">该论文尚未进入首批专题脉络。</p>}
+        {relatedTopics.length > 0 ? <div className="paper-topic-links">{relatedTopics.map((topic) => <a href={sitePath(`/topics/${topic.slug}/`)} key={topic.slug}><small>{topic.code}</small><h3>{topic.title}</h3><p>{topic.coreQuestion}</p><span>进入专题 ↗</span></a>)}</div> : <p className="no-lineage">该论文尚未进入首批专题脉络。</p>}
       </section>
 
       <section className="paper-detail-section related-papers">
         <div className="paper-detail-heading"><p>05 · SAME TRACK</p><h2>继续阅读同一技术分支</h2><span>{paper.track}中的相邻节点。</span></div>
-        <div>{relatedPapers.map((item) => <a href={`/papers/${item.id}`} key={item.id}><span>{item.year}</span><h3>{item.title}</h3><p>{item.role}</p><small>{item.relevance} · {item.status} ↗</small></a>)}</div>
+        <div>{relatedPapers.map((item) => <a href={sitePath(`/papers/${item.id}/`)} key={item.id}><span>{item.year}</span><h3>{item.title}</h3><p>{item.role}</p><small>{item.relevance} · {item.status} ↗</small></a>)}</div>
       </section>
 
       <section className="paper-source-bar">
@@ -101,9 +102,9 @@ export default async function PaperPage({ params }: { params: Promise<{ id: stri
       </section>
 
       <nav className="topic-pager paper-pager" aria-label="切换论文">
-        <a href={`/papers/${previous.id}`}><span>← 上一篇</span><strong>{previous.title}</strong></a>
-        <a href="/#papers"><span>EVIDENCE LIBRARY</span><strong>返回论文库</strong></a>
-        <a href={`/papers/${next.id}`}><span>下一篇 →</span><strong>{next.title}</strong></a>
+        <a href={sitePath(`/papers/${previous.id}/`)}><span>← 上一篇</span><strong>{previous.title}</strong></a>
+        <a href={sitePath("/#papers")}><span>EVIDENCE LIBRARY</span><strong>返回论文库</strong></a>
+        <a href={sitePath(`/papers/${next.id}/`)}><span>下一篇 →</span><strong>{next.title}</strong></a>
       </nav>
     </main>
   );
