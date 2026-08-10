@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>过程工业多模态智能｜技术树与研究路线图</title>
+<meta name="description" content="过程工业多模态智能技术树：数据模态、基础模型、跨模态融合、机理与知识、工业任务、Agent与控制。" />
+<style>
+:root{--bg:#07101c;--panel:#0d1b2d;--panel2:#11233a;--line:#29435f;--text:#eef6ff;--muted:#9fb3ca;--cyan:#63ddff;--blue:#82a9ff;--violet:#b58dff;--green:#72e2ad;--amber:#ffd06f;--red:#ff8192;--shadow:0 18px 54px rgba(0,0,0,.28)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--text);background:radial-gradient(circle at 12% 0,rgba(99,221,255,.10),transparent 25%),radial-gradient(circle at 88% 8%,rgba(181,141,255,.09),transparent 24%),linear-gradient(180deg,#06101b,#091523 52%,#06101b);font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.65}a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(1220px,calc(100% - 34px));margin:auto}nav{position:sticky;top:0;z-index:50;background:rgba(6,16,27,.84);backdrop-filter:blur(18px);border-bottom:1px solid rgba(130,169,255,.15)}.nav{height:62px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:850}.links{display:flex;gap:16px;font-size:12px}.links a{color:var(--muted)}header{padding:76px 0 34px}.kicker{font-size:12px;letter-spacing:.16em;color:var(--cyan);font-weight:800;text-transform:uppercase}h1{font-size:clamp(42px,7vw,76px);line-height:1.04;letter-spacing:-.045em;margin:12px 0 18px;max-width:1080px}.lead{max-width:980px;color:#c6d6e9;font-size:clamp(17px,2vw,21px)}.heroNote{margin-top:22px;padding:14px 16px;border-left:4px solid var(--cyan);background:rgba(99,221,255,.06);border-radius:0 14px 14px 0;color:#cce9f2;font-size:13px}section{padding:54px 0}.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:24px}.head h2{margin:0;font-size:clamp(28px,4vw,44px);letter-spacing:-.03em}.head p{margin:0;color:var(--muted);max-width:650px}.panel{border:1px solid rgba(130,169,255,.17);background:linear-gradient(180deg,rgba(17,35,58,.94),rgba(9,23,40,.94));border-radius:22px;box-shadow:var(--shadow)}
+
+/* ACTUAL TREE */
+.treeShell{padding:28px 18px 34px;overflow:auto}.treeCaption{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}.legend{font-size:11px;padding:5px 9px;border:1px solid var(--line);border-radius:999px;color:#bdd0e6}.tree{min-width:1120px}.tree ul{padding-top:30px;position:relative;transition:.3s;display:flex;justify-content:center;margin:0;padding-left:0}.tree li{list-style:none;text-align:center;position:relative;padding:30px 8px 0 8px;flex:1}.tree li::before,.tree li::after{content:"";position:absolute;top:0;right:50%;border-top:2px solid #355573;width:50%;height:30px}.tree li::after{right:auto;left:50%;border-left:2px solid #355573}.tree li:only-child::after,.tree li:only-child::before{display:none}.tree li:only-child{padding-top:0}.tree li:first-child::before,.tree li:last-child::after{border:0 none}.tree li:last-child::before{border-right:2px solid #355573;border-radius:0 10px 0 0}.tree li:first-child::after{border-radius:10px 0 0 0}.tree ul ul::before{content:"";position:absolute;top:0;left:50%;border-left:2px solid #355573;width:0;height:30px}.node{display:inline-block;min-width:138px;max-width:180px;padding:11px 12px;border-radius:14px;border:1px solid var(--line);background:#0c1a2c;color:var(--text);font:inherit;cursor:pointer;transition:.18s transform,.18s border,.18s box-shadow;box-shadow:0 8px 24px rgba(0,0,0,.16)}.node:hover,.node.active{transform:translateY(-2px);border-color:var(--cyan);box-shadow:0 0 0 3px rgba(99,221,255,.08),0 12px 32px rgba(0,0,0,.25)}.node strong{display:block;font-size:13px;line-height:1.35}.node small{display:block;color:#829ab6;font-size:9px;margin-top:4px;letter-spacing:.04em}.root>.node{min-width:260px;padding:16px 18px;background:linear-gradient(135deg,rgba(99,221,255,.16),rgba(181,141,255,.13));border-color:#5487a4}.branch>.node{min-width:160px}.b1>.node{border-top:3px solid var(--green)}.b2>.node{border-top:3px solid var(--blue)}.b3>.node{border-top:3px solid var(--violet)}.b4>.node{border-top:3px solid var(--amber)}.b5>.node{border-top:3px solid var(--cyan)}.b6>.node{border-top:3px solid var(--red)}.leaf>.node{min-width:118px;max-width:145px;padding:9px 8px;background:#0a1728}.detail{margin-top:22px;padding:20px;border:1px solid var(--line);border-radius:16px;background:#091725;display:grid;grid-template-columns:180px 1fr;gap:18px}.detail h3{margin:0;font-size:18px}.detail p{margin:0;color:#abc0d7;font-size:13px}.detail .path{font-size:11px;color:var(--cyan);margin-bottom:6px}.tip{font-size:11px;color:#7893b0;margin-top:8px}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.card{padding:18px;border:1px solid rgba(130,169,255,.16);border-radius:17px;background:linear-gradient(180deg,rgba(17,35,58,.86),rgba(10,24,41,.86))}.card small{color:#7895b7;text-transform:uppercase;letter-spacing:.08em}.card h3{margin:7px 0 8px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:12px}.timeline{border-left:2px solid #356a89;padding-left:24px}.year{margin-bottom:30px}.year>h3{font-size:23px;margin:0 0 12px}.table{overflow:auto;border:1px solid var(--line);border-radius:16px}table{border-collapse:collapse;width:100%;min-width:850px;background:#0b192b}th,td{padding:13px;border-bottom:1px solid #213b57;text-align:left;font-size:12px}th{color:#89a7c8;font-size:10px;text-transform:uppercase}.score{letter-spacing:2px;color:var(--cyan)}.dirs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dir{padding:19px;border:1px solid rgba(130,169,255,.16);border-radius:17px;background:#0c1b2e}.dir h3{margin:4px 0 7px;font-size:17px}.dir p{margin:0;color:var(--muted);font-size:12px}.rank{margin-top:12px;font-size:11px;color:#9eb5cf}.arch{display:grid;grid-template-columns:1fr 38px 1fr 38px 1fr;align-items:stretch;padding:22px}.box{border:1px solid var(--line);border-radius:14px;padding:17px;background:#0a192b}.box h3{margin:0 0 8px}.box p{margin:0;font-size:12px;color:var(--muted)}.arrow{display:grid;place-items:center;color:var(--cyan);font-size:23px}.guard{margin:13px 22px 22px;padding:13px;border-left:4px solid var(--amber);background:rgba(255,208,112,.07);color:#d9c8a1;font-size:12px}.sources{display:grid;gap:8px}.source{padding:12px 14px;border:1px solid rgba(130,169,255,.14);border-radius:13px;background:#0c1b2e;font-size:12px;color:#a7bed7}.source b{color:#edf6ff}footer{padding:28px 0 60px;color:#6e8baa;font-size:11px}
+@media(max-width:900px){.links{display:none}.head{display:block}.head p{margin-top:10px}.cards,.dirs{grid-template-columns:1fr}.detail{grid-template-columns:1fr}.arch{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}}
+</style>
+</head>
+<body>
+<nav><div class="wrap nav"><div class="brand">PROCESS × MULTIMODAL</div><div class="links"><a href="#tree">技术树</a><a href="#timeline">演化</a><a href="#maturity">成熟度</a><a href="#roadmap">研究方向</a><a href="#sources">来源</a></div></div></nav>
+<header><div class="wrap"><div class="kicker">Technology Tree · Updated 2026-08-10</div><h1>过程工业多模态智能<br>真正的“技术树”</h1><p class="lead">从“数据模态”长出“基础模型”，再经过“跨模态对齐”，与“工程知识 / 物理机理”汇合，最终长成“诊断、优化、Agent 与分层控制”。下面第一屏就是可交互的树，不再用分层表格冒充技术树。</p><div class="heroNote">读树方法：从根节点向下看。横向分支表示不同能力族；纵向子节点表示该能力族内部的关键技术。点击任意节点，可在树下看到它在过程工业中的作用和成熟度判断。</div></div></header>
+
+<section id="tree"><div class="wrap"><div class="head"><div><div class="kicker">01 · CORE TREE</div><h2>过程工业多模态技术树</h2></div><p>这棵树刻意把“视觉语言模型”放回工业系统中正确的位置：它只是一个分支，真正的主干是时序、拓扑、机理、知识与工具调用的汇合。</p></div><div class="panel treeShell"><div class="treeCaption"><span class="legend">绿色：数据模态</span><span class="legend">蓝色：基础模型</span><span class="legend">紫色：融合机制</span><span class="legend">黄色：知识与机理</span><span class="legend">青色：工业任务</span><span class="legend">红色：Agent / 控制</span></div>
+<div class="tree"><ul><li class="root"><button class="node" data-key="root"><strong>过程工业多模态智能</strong><small>Process Multimodal Intelligence</small></button><ul>
+<li class="branch b1"><button class="node" data-key="data"><strong>① 数据模态</strong><small>WHAT THE PLANT SAYS</small></button><ul>
+<li class="leaf"><button class="node" data-key="timeseries"><strong>连续时序</strong><small>DCS / Historian</small></button></li>
+<li class="leaf"><button class="node" data-key="vision"><strong>视觉 / 红外</strong><small>Image / Video</small></button></li>
+<li class="leaf"><button class="node" data-key="spectrum"><strong>振动 / 声学 / 光谱</strong><small>Signal / Spectrum</small></button></li>
+<li class="leaf"><button class="node" data-key="text"><strong>文档 / 日志</strong><small>SOP / Work order</small></button></li>
+</ul></li>
+<li class="branch b2"><button class="node" data-key="fm"><strong>② 基础模型</strong><small>REPRESENTATION</small></button><ul>
+<li class="leaf"><button class="node" data-key="tsfm"><strong>Time-Series FM</strong><small>Chronos / Moirai...</small></button></li>
+<li class="leaf"><button class="node" data-key="vlm"><strong>Vision FM / VLM</strong><small>Visual semantics</small></button></li>
+<li class="leaf"><button class="node" data-key="llm"><strong>Industrial LLM</strong><small>Language / RAG</small></button></li>
+<li class="leaf"><button class="node" data-key="graph"><strong>Graph Model</strong><small>Topology / KG</small></button></li>
+</ul></li>
+<li class="branch b3"><button class="node" data-key="fusion"><strong>③ 跨模态融合</strong><small>ALIGNMENT & FUSION</small></button><ul>
+<li class="leaf"><button class="node" data-key="t2l"><strong>时序 ↔ 文本</strong><small>Semantic alignment</small></button></li>
+<li class="leaf"><button class="node" data-key="t2v"><strong>时序 ↔ 频谱视觉</strong><small>Time–Frequency</small></button></li>
+<li class="leaf"><button class="node" data-key="rag"><strong>GraphRAG</strong><small>P&ID grounding</small></button></li>
+<li class="leaf"><button class="node" data-key="missing"><strong>缺失模态鲁棒</strong><small>Reliability</small></button></li>
+</ul></li>
+<li class="branch b4"><button class="node" data-key="physics"><strong>④ 知识与机理</strong><small>GROUNDING</small></button><ul>
+<li class="leaf"><button class="node" data-key="pid"><strong>P&ID / 拓扑</strong><small>DEXPI / KG</small></button></li>
+<li class="leaf"><button class="node" data-key="mechanism"><strong>守恒 / 热力学</strong><small>Physics</small></button></li>
+<li class="leaf"><button class="node" data-key="sim"><strong>流程模拟 / Twin</strong><small>Aspen / HYSYS</small></button></li>
+<li class="leaf"><button class="node" data-key="constraints"><strong>约束 / 安全规则</strong><small>MPC / SIS</small></button></li>
+</ul></li>
+<li class="branch b5"><button class="node" data-key="tasks"><strong>⑤ 工业任务</strong><small>WHAT AI DOES</small></button><ul>
+<li class="leaf"><button class="node" data-key="diagnosis"><strong>故障诊断</strong><small>Root cause</small></button></li>
+<li class="leaf"><button class="node" data-key="softsensor"><strong>软测量 / 预测</strong><small>Quality / Forecast</small></button></li>
+<li class="leaf"><button class="node" data-key="maintenance"><strong>维护决策</strong><small>PHM</small></button></li>
+<li class="leaf"><button class="node" data-key="optimization"><strong>优化 / 设计</strong><small>Process design</small></button></li>
+</ul></li>
+<li class="branch b6"><button class="node" data-key="agent"><strong>⑥ Agent 与控制</strong><small>ACTION & GOVERNANCE</small></button><ul>
+<li class="leaf"><button class="node" data-key="copilot"><strong>Copilot</strong><small>Human in loop</small></button></li>
+<li class="leaf"><button class="node" data-key="toolagent"><strong>Simulator Agent</strong><small>Tool use</small></button></li>
+<li class="leaf"><button class="node" data-key="supervisory"><strong>Supervisory AI</strong><small>Slow timescale</small></button></li>
+<li class="leaf"><button class="node" data-key="control"><strong>DCS / MPC / SIS</strong><small>Deterministic execution</small></button></li>
+</ul></li>
+</ul></li></ul></div>
+<div class="detail"><div><div class="path" id="detailPath">ROOT</div><h3 id="detailTitle">过程工业多模态智能</h3></div><div><p id="detailText">目标不是做一个“会看图的化工 GPT”，而是让系统同时理解装置连续状态、工程拓扑、文本知识与物理约束，并能调用模拟器/优化器，在安全边界内辅助诊断、优化和运行决策。</p><div class="tip">点击上方节点查看说明。</div></div></div></div></div></section>
+
+<section id="timeline"><div class="wrap"><div class="head"><div><div class="kicker">02 · EVOLUTION</div><h2>2023 → 2026：树是怎么长出来的</h2></div><p>时间线解释“为什么今天会长成上面这棵树”。</p></div><div class="timeline">
+<div class="year"><h3>2023 · 时序开始尝试借用 LLM 表征</h3><div class="cards"><div class="card"><small>TIME SERIES × LLM</small><h3>Time-LLM</h3><p>把时序 patch 重编程到冻结 LLM 的表示空间，代表早期“连续数据如何进入语言模型”的探索。</p></div><div class="card"><small>KEY QUESTION</small><h3>LLM 权重是否真的必要？</h3><p>后续消融研究推动领域从“套 LLM”转向“时序原生 backbone + 语义融合”。</p></div><div class="card"><small>INDUSTRIAL IMPLICATION</small><h3>工业时序成为独立基础模态</h3><p>这一步为后来的 TSFM 与工业多模态统一建模奠定方法基础。</p></div></div></div>
+<div class="year"><h3>2024 · Time-Series Foundation Model 成型</h3><div class="cards"><div class="card"><small>TSFM</small><h3>Chronos / TimesFM / Moirai / MOMENT</h3><p>zero-shot / few-shot、跨数据集泛化、统一预训练成为可操作范式。</p></div><div class="card"><small>PHM</small><h3>FD-LLM / BearLLM</h3><p>工业振动和设备健康管理开始与语言模型语义空间连接。</p></div><div class="card"><small>PROCESS-SPECIFIC</small><h3>过程域基础模型萌芽</h3><p>研究开始从通用时序走向反应器、流程建模等过程工业专域问题。</p></div></div></div>
+<div class="year"><h3>2025 · 从“分类”走向“可解释诊断”</h3><div class="cards"><div class="card"><small>VISION × SIGNAL</small><h3>FaultGPT</h3><p>振动 → 时频图 → VLM → 故障问答/报告，工业视觉语言融合变得具体。</p></div><div class="card"><small>CONNECTOR</small><h3>Temporal–Text Bridge</h3><p>专门的时序连接器取代简单的“数字转文字”，跨模态对齐成为核心课题。</p></div><div class="card"><small>REALITY CHECK</small><h3>鲁棒性问题显性化</h3><p>跨工况、domain shift、缺失模态、幻觉与实时性成为工业落地瓶颈。</p></div></div></div>
+<div class="year"><h3>2026 · 时序 + 频谱视觉 + 文本 + 工程图 + 模拟器开始汇合</h3><div class="cards"><div class="card"><small>MULTIMODAL FM</small><h3>TS-MLLM / VLT</h3><p>工业时序、频谱视觉与文本知识进入统一框架；VLT 进一步考虑 MoE、噪声和缺失模态。</p></div><div class="card"><small>P&ID × GRAPHRAG</small><h3>ChatP&ID</h3><p>DEXPI smart P&ID → 知识图 → GraphRAG，使工程图从“图片”变成可检索拓扑。</p></div><div class="card"><small>AGENT × SIMULATOR</small><h3>Text / Sketch-to-Simulation</h3><p>Agent 负责理解、编排和调用工具，模拟器负责数值可信性与验证。</p></div></div></div>
+</div></div></section>
+
+<section id="maturity"><div class="wrap"><div class="head"><div><div class="kicker">03 · MATURITY</div><h2>成熟度矩阵</h2></div><p>“论文可做”不等于“装置可用”，更不等于“可直接进闭环”。</p></div><div class="table"><table><thead><tr><th>方向</th><th>研究成熟度</th><th>工业部署</th><th>安全关键适用</th><th>2026 判断</th></tr></thead><tbody>
+<tr><td>工业文档 RAG / Copilot</td><td class="score">★★★★☆</td><td class="score">★★★★☆</td><td class="score">★★☆☆☆</td><td>最先规模化</td></tr>
+<tr><td>P&ID / KG / GraphRAG</td><td class="score">★★★★☆</td><td class="score">★★★☆☆</td><td class="score">★★☆☆☆</td><td>过程工业特色强</td></tr>
+<tr><td>Time-Series Foundation Model</td><td class="score">★★★★☆</td><td class="score">★★★☆☆</td><td class="score">★★☆☆☆</td><td>底座能力成熟中</td></tr>
+<tr><td>时序 + 文本诊断</td><td class="score">★★★☆☆</td><td class="score">★★★☆☆</td><td class="score">★★☆☆☆</td><td>适合运维试点</td></tr>
+<tr><td>时序 + 频谱视觉 + 文本统一模型</td><td class="score">★★★☆☆</td><td class="score">★★☆☆☆</td><td class="score">★☆☆☆☆</td><td>2026 前沿</td></tr>
+<tr><td>Agent + 流程模拟 / 数字孪生</td><td class="score">★★★☆☆</td><td class="score">★★☆☆☆</td><td class="score">★★☆☆☆</td><td>未来 2–5 年高价值</td></tr>
+<tr><td>LLM/MLLM 直接闭环控制</td><td class="score">★★☆☆☆</td><td class="score">★☆☆☆☆</td><td class="score">★☆☆☆☆</td><td>不应替代 DCS / SIS / MPC</td></tr>
+</tbody></table></div></div></section>
+
+<section id="roadmap"><div class="wrap"><div class="head"><div><div class="kicker">04 · 2026→2030</div><h2>未来 3–5 年最值得做的 10 个方向</h2></div><p>科研价值与产业价值同时高的方向，基本都位于“跨模态对齐 + 机理/拓扑 grounding + 可验证 Agent”的交叉点。</p></div><div class="dirs">
+<div class="dir"><small>01</small><h3>跨时间尺度事件对齐基础模型</h3><p>把毫秒到天级的数据统一到“工艺事件”语义，而不是粗暴统一采样率。</p><div class="rank">科研 ★★★★★　产业 ★★★★★　难度 ★★★★★</div></div>
+<div class="dir"><small>02</small><h3>P&ID / 拓扑增强动态根因推理</h3><p>静态 GraphRAG + 实时 historian + fault propagation，形成可追溯根因路径。</p><div class="rank">科研 ★★★★★　产业 ★★★★★　难度 ★★★★☆</div></div>
+<div class="dir"><small>03</small><h3>Physics-grounded Multimodal Learning</h3><p>将守恒、热力学、ODE/DAE 等物理约束嵌入表示学习与生成式推理。</p><div class="rank">科研 ★★★★★　产业 ★★★★★　难度 ★★★★★</div></div>
+<div class="dir"><small>04</small><h3>稀有事故的仿真增强与反事实学习</h3><p>用数字孪生生成 rare-event 轨迹，研究 sim2real 与 counterfactual validation。</p><div class="rank">科研 ★★★★★　产业 ★★★★★　难度 ★★★★★</div></div>
+<div class="dir"><small>05</small><h3>缺失 / 冲突模态下的可靠融合</h3><p>显式估计模态质量与置信度，在传感器故障、视觉缺失或文本陈旧时安全降级。</p><div class="rank">科研 ★★★★★　产业 ★★★★★　难度 ★★★★☆</div></div>
+<div class="dir"><small>06</small><h3>过程工业时序—视觉—语言预训练</h3><p>从轴承 PHM 扩展到连续过程、多变量耦合、跨装置工艺语义。</p><div class="rank">科研 ★★★★★　产业 ★★★★☆　难度 ★★★★★</div></div>
+<div class="dir"><small>07</small><h3>可验证 Simulator-in-the-loop Agent</h3><p>高影响结论必须经模拟器、优化器或约束检查器验证后才能进入建议层。</p><div class="rank">科研 ★★★★★　产业 ★★★★★　难度 ★★★★☆</div></div>
+<div class="dir"><small>08</small><h3>不确定性校准与 OOD 检测</h3><p>让模型知道“何时不知道”，对新工况、漂移和传感器失真进行拒答与升级处理。</p><div class="rank">科研 ★★★★★　产业 ★★★★★　难度 ★★★★☆</div></div>
+<div class="dir"><small>09</small><h3>Industrial Agent Benchmark & Safety Eval</h3><p>评价工具调用失败、约束违背、错误恢复、人机升级与安全性，而不只是准确率。</p><div class="rank">科研 ★★★★☆　产业 ★★★★★　难度 ★★★★☆</div></div>
+<div class="dir"><small>10</small><h3>从诊断 Copilot 到分层自主运行</h3><p>研究慢时间尺度 AI 与 PID/APC/MPC、DCS/SIS 之间的职责边界与协同协议。</p><div class="rank">科研 ★★★★★　产业 ★★★★★　难度 ★★★★★</div></div>
+</div></div></section>
+
+<section><div class="wrap"><div class="head"><div><div class="kicker">05 · DEPLOYMENT</div><h2>更现实的工业部署架构</h2></div><p>多模态模型负责认知，工程工具负责计算，确定性控制系统负责执行。</p></div><div class="panel"><div class="arch"><div class="box"><h3>感知与语义</h3><p>Historian / vibration / video<br>报警 / 工单 / SOP<br>P&ID → Knowledge Graph</p></div><div class="arrow">→</div><div class="box"><h3>多模态认知层</h3><p>TSFM + VLM + LLM<br>事件对齐 / 根因假设<br>证据链 / 不确定性</p></div><div class="arrow">→</div><div class="box"><h3>工具与执行层</h3><p>Aspen / HYSYS / CFD / Twin<br>Optimizer / MPC / rule checker<br>Operator approval → DCS</p></div></div><div class="guard">安全原则：LLM/MLLM 不直接获得任意操纵权限；高影响动作经过约束检查、模拟验证、权限策略与人工确认。快时间尺度控制继续交给 PID/APC/MPC 与 SIS。</div></div></div></section>
+
+<section id="sources"><div class="wrap"><div class="head"><div><div class="kicker">06 · SOURCES</div><h2>代表工作</h2></div><p>优先列原始论文或官方研究资料。</p></div><div class="sources">
+<div class="source"><b><a href="https://arxiv.org/abs/2310.01728" target="_blank">Time-LLM</a></b> — 时序与冻结 LLM 的 reprogramming 路线。</div>
+<div class="source"><b><a href="https://arxiv.org/abs/2403.07815" target="_blank">Chronos</a></b> — 时序 tokenization 与大规模预训练。</div>
+<div class="source"><b><a href="https://arxiv.org/abs/2402.02592" target="_blank">Moirai</a></b> — universal time-series forecasting。</div>
+<div class="source"><b><a href="https://arxiv.org/abs/2502.15481" target="_blank">FaultGPT</a></b> — 振动时频图 + VLM + 文本监督。</div>
+<div class="source"><b><a href="https://arxiv.org/abs/2603.07572" target="_blank">TS-MLLM</a></b> — 时序 + 频谱视觉 + 文本知识的工业多模态框架。</div>
+<div class="source"><b><a href="https://arxiv.org/abs/2607.14510" target="_blank">VLT</a></b> — Vision–Language–Time Series 多模态基础模型。</div>
+<div class="source"><b><a href="https://arxiv.org/abs/2603.22528" target="_blank">ChatP&ID</a></b> — DEXPI / knowledge graph / GraphRAG 的工程图问答。</div>
+<div class="source"><b><a href="https://arxiv.org/abs/2601.06776" target="_blank">Text-to-Simulation</a></b> — 多 Agent 从过程文本到模拟器验证。</div>
+<div class="source"><b><a href="https://arxiv.org/abs/2603.24629" target="_blank">Sketch2Simulation</a></b> — 流程图解析到 HYSYS 执行的多 Agent 管线。</div>
+<div class="source"><b><a href="https://arxiv.org/abs/2606.11589" target="_blank">LLMs in Process Systems Engineering</a></b> — PSE 全景综述与工业部署边界。</div>
+<div class="source"><b><a href="https://arxiv.org/abs/2605.02592" target="_blank">Foundation-Model-Based Agents in Industrial Automation</a></b> — 工业 Agent 的系统综述与 TRL 分布。</div>
+</div></div></section>
+<footer><div class="wrap">过程工业多模态技术树 · GitHub Pages · 2026-08-10</div></footer>
+<script>
+const details={
+root:["ROOT","过程工业多模态智能","目标不是做一个“会看图的化工 GPT”，而是让系统同时理解装置连续状态、工程拓扑、文本知识与物理约束，并能调用模拟器/优化器，在安全边界内辅助诊断、优化和运行决策。"],
+data:["ROOT → 数据模态","数据模态","过程工业的多模态首先来自现场：连续时序、视觉、振动/声学/光谱以及工程文本。真正的难点是这些模态采样频率、质量、语义和生命周期完全不同。"],
+timeseries:["数据模态 → 连续时序","连续时序","温度、压力、流量、液位、组分、电流等 DCS/SCADA/Historian 数据是过程工业最核心的模态，也是与互联网多模态最不同的部分。"],
+vision:["数据模态 → 视觉/红外","视觉 / 红外","用于火焰、泡沫、料面、泄漏 plume、腐蚀、结焦、仪表读数和现场状态，但必须与工况变量联合解释。"],
+spectrum:["数据模态 → 信号/频谱","振动 / 声学 / 光谱","旋转设备 PHM、声学泄漏、NIR/Raman 等天然包含频域结构。2025–2026 的多模态工作常把频谱图作为时序和语言之间的桥梁。"],
+text:["数据模态 → 文本","文档 / 日志","SOP、报警、交接班、维护记录、HAZOP、设备手册提供了‘为什么’和‘如何处理’的语义层，但文本可能陈旧、矛盾或缺失。"],
+fm:["ROOT → 基础模型","基础模型","不同模态需要各自合适的 backbone。工业多模态不意味着所有原始数据都直接塞进一个 LLM，而更像多个专用编码器在统一语义空间协作。"],
+tsfm:["基础模型 → TSFM","Time-Series Foundation Model","Chronos、TimesFM、Moirai、MOMENT 等推动 zero-shot/few-shot 与跨数据集泛化；过程工业还需要进一步引入拓扑和物理约束。"],
+vlm:["基础模型 → Vision/VLM","Vision FM / VLM","适合工业图像与时频图语义化，但真实现场 domain shift 很强，不能只看公开 benchmark。"],
+llm:["基础模型 → LLM","Industrial LLM","适合知识检索、任务规划、解释和人机交互。它更适合做认知/编排层，而不是数值求解器和实时闭环控制器。"],
+graph:["基础模型 → Graph","Graph Model","P&ID、控制回路和物料流天然是图结构。图模型和知识图谱能补足平坦时序模型无法表达的设备连接与传播路径。"],
+fusion:["ROOT → 跨模态融合","跨模态融合","核心问题不是 concat，而是：什么时间、什么设备、什么事件、什么语义才应该对齐，以及某个模态缺失或冲突时应该相信谁。"],
+t2l:["跨模态融合 → 时序↔文本","时序 ↔ 文本","把连续变化映射到故障语义、工况描述和维修知识，是从‘异常分数’走向‘可解释诊断’的关键。"],
+t2v:["跨模态融合 → 时序↔频谱","时序 ↔ 频谱视觉","STFT/FFT 等将局部频率结构显性化。TS-MLLM、VLT 等前沿工作正沿这条路线统一时域、视觉和语言。"],
+rag:["跨模态融合 → GraphRAG","GraphRAG","把 P&ID 先转换成结构化图，再让 LLM 检索和推理，通常比直接让视觉模型‘看图猜连接关系’更可控。"],
+missing:["跨模态融合 → 鲁棒性","缺失模态鲁棒","现实工厂里传感器会坏、摄像头会脏、文本会过期。真正可部署的模型必须显式估计模态质量并安全退化。"],
+physics:["ROOT → 知识与机理","知识与机理","这是过程工业区别于通用多模态 AI 的核心护城河：拓扑关系、守恒方程、热力学、设备约束、模拟器与安全规则。"],
+pid:["知识与机理 → P&ID","P&ID / 拓扑","P&ID 不是一张普通图片，而是装置结构和控制逻辑的载体。未来根因推理需要把动态变量映射到这张图上。"],
+mechanism:["知识与机理 → 物理","守恒 / 热力学","语言上的‘合理’不等于工程上的‘可行’。质量/能量守恒、动力学、热力学和边界条件需要成为模型的约束。"],
+sim:["知识与机理 → Simulator","流程模拟 / Digital Twin","更现实的路径是让 Agent 调用 Aspen/HYSYS/gPROMS/CFD 等成熟工具做数值验证，而不是让 LLM 自己心算流程。"],
+constraints:["知识与机理 → 安全约束","约束 / 安全规则","MPC 可行域、设备边界、联锁与 SIS 是硬约束。高影响 AI 建议必须经过确定性验证器。"],
+tasks:["ROOT → 工业任务","工业任务","多模态最终必须落到可衡量任务：诊断、预测、维护、设计与优化。评价指标应包含错误代价、提前量、可解释性和约束违背率。"],
+diagnosis:["工业任务 → 诊断","故障诊断","最适合率先突破：趋势、报警、P&ID、振动、图像和历史工单本来就是资深操作员联合使用的信息源。"],
+softsensor:["工业任务 → 预测","软测量 / 预测","时序基础模型可以提升跨工况建模，但过程质量预测通常还需要工艺变量选择、机理先验和漂移校准。"],
+maintenance:["工业任务 → PHM","维护决策","多模态可把振动/温度/声音与维护历史、备件和设备手册连接起来，从分类走向维护优先级与解释。"],
+optimization:["工业任务 → 优化","优化 / 设计","LLM/Agent 适合从自然语言定义问题、生成模拟配置、调用求解器和解释结果；真正的数值优化仍由专业工具完成。"],
+agent:["ROOT → Agent与控制","Agent 与控制","最重要的边界是‘认知与执行分层’。Agent 可以计划、检索、调用工具和建议，但安全关键执行应留在确定性控制与联锁系统。"],
+copilot:["Agent与控制 → Copilot","Copilot","当前最容易产生 ROI：操作员问答、趋势解释、SOP 查询、维护建议与工程知识检索。"],
+toolagent:["Agent与控制 → Simulator Agent","Simulator Agent","Agent 把复杂工程任务拆解成工具调用，并用模拟器结果反复校验，是比‘端到端大模型控制’更现实的路线。"],
+supervisory:["Agent与控制 → Supervisory AI","Supervisory AI","位于分钟/小时级慢时间尺度，负责异常解释、操作建议、目标调整和优化编排，而不是毫秒/秒级控制。"],
+control:["Agent与控制 → DCS/MPC/SIS","DCS / MPC / SIS","底层实时控制、安全联锁和约束执行继续由成熟控制系统承担。AI 应在其上层工作，而不是绕过它们直接操作阀门。"]
+};
+const nodes=document.querySelectorAll('.node');
+nodes.forEach(n=>n.addEventListener('click',()=>{nodes.forEach(x=>x.classList.remove('active'));n.classList.add('active');const d=details[n.dataset.key];document.getElementById('detailPath').textContent=d[0];document.getElementById('detailTitle').textContent=d[1];document.getElementById('detailText').textContent=d[2];}));
+</script>
+</body></html>
